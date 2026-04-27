@@ -125,7 +125,7 @@ d (d u) (o u) (d u)
 
 欢迎提交 Issue 或 PR：
 
-- 🐛 转换错误 → [提交 Bug](.github/ISSUE_TEMPLATE/bug_report.md)
+- 🐛 转换错误 → [提交 Bug](https://github.com/touero/yopu-guitar-tab/issues/new)
 - 💡 语法补充 → PR 到 `references/syntax.md`
 - 📖 新增示例 → PR 到 `examples/` 目录
 - 🌐 新平台适配 → PR 到 `prompts/platform-guides.md`
@@ -135,4 +135,5 @@ d (d u) (o u) (d u)
 ## 📄 License
 
 [MIT](./LICENSE)
+
 ---

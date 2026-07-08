@@ -1,101 +1,116 @@
 # 🎸 yopu-guitar-tab
 
-> 将吉他谱图片自动转换为 [有谱么](https://yopu.co) 标记语言的 AI Prompt 工具集, 快速创建保存你的吉他谱
+> 一键将吉他谱图片转换为 [有谱么 (yopu.co)](https://yopu.co) 标记语言，支持所有主流 AI 平台。
 > - [有谱么标记语法文档](https://yopu.co/help#tab)
 > - [节奏型语法文档](https://yopu.co/help#rhythm)
 
 [![Platform](https://img.shields.io/badge/Platform-yopu.co-orange)](https://yopu.co)
-[![Works With](https://img.shields.io/badge/Works%20With-ChatGPT%20%7C%20Claude%20%7C%20Gemini%20%7C%20Kimi-blueviolet)](prompts/platform-guides.md)
+[![Works With](https://img.shields.io/badge/Works%20With-ChatGPT%20%7C%20Claude%20%7C%20Gemini%20%7C%20Kimi%20%7C%20Copilot-blueviolet)](prompts/platform-guides.md)
 [![Language](https://img.shields.io/badge/Language-中文-red)](README.md)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 ---
 
-## ✨ 功能介绍
+## ✨ 功能
 
-上传吉他谱图片，AI 自动输出能直接粘贴进有谱么编辑器的标记语言文本。
+上传吉他谱图片，AI 自动识别并输出能直接粘贴进有谱么编辑器的标记语言文本。
 
 | 功能 | 说明 |
 |------|------|
-| 🎵 **六线谱 Tab 转换** | 识别品位数字、空弦、制音扫弦、滑音、打弦 |
-| 🥁 **节奏型标记转换** | 识别下刷 / 上刷 / 切音 / 制音 / 琶音等符号 |
-| 🎼 **和弦行自动生成** | 输出 `@` 和弦标注行，与谱面列对齐 |
-| ⏱️ **时值行自动生成** | 输出 `%` 时值行，区分八分 / 十六分音符 |
-| 🔗 **特殊技巧识别** | hammer-on、pull-off、滑音、延音等 |
-
-**支持的 AI 平台：** ChatGPT · Claude · Gemini · Kimi · 任何支持 System Prompt 的 AI
+| 🎵 六线谱 Tab 转换 | 品位数字、空弦、制音扫弦、滑音、打弦等 |
+| 🥁 节奏型标记转换 | 下刷 / 上刷 / 切音 / 制音 / 琶音等符号 |
+| 🎼 和弦行生成 | `@` 和弦标注行，与谱面列对齐 |
+| ⏱️ 时值行生成 | `%` 时值行，区分八分 / 十六分音符 |
+| 🔗 特殊技巧 | hammer-on、pull-off、滑音、延音等 |
 
 ---
 
-## 📦 快速开始
+## 🚀 一键安装
 
-### 三步完成设置
+### 本地 CLI / IDE 工具
 
-**第一步：** 复制 [`prompts/system-prompt.md`](prompts/system-prompt.md) 的全部内容
+一条命令安装到所有已检测到的 AI 工具（Claude Code、Codex CLI、Cursor、Windsurf、GitHub Copilot 等）：
 
-**第二步：** 粘贴到你使用的 AI 平台的 System Prompt / Instructions 中
-
-**第三步：** 上传吉他谱图片，发送"请转换为有谱么格式"
-
-各平台的详细设置方式见 → [平台使用指南](prompts/platform-guides.md)
-
----
-
-## 🚀 各平台快速入口
-
-| 平台 | 设置方式 | 推荐度 |
-|------|----------|--------|
-| **ChatGPT** | 创建 GPT → Instructions 粘贴 | ⭐⭐⭐ 一次设置永久可用 |
-| **Claude** | Project Instructions 粘贴 | ⭐⭐⭐ 一次设置永久可用 |
-| **Claude** | 安装 `.skill` 文件 | ⭐⭐⭐ 自动触发最方便 |
-| **Gemini** | 创建 Gem → Instructions 粘贴 | ⭐⭐⭐ 一次设置永久可用 |
-| **任意平台** | 对话开头手动粘贴 | ⭐⭐ 临时使用 |
-| **API 调用** | `system` 字段传入 | ⭐⭐⭐ 开发者集成 |
-
-详细步骤见 [prompts/platform-guides.md](prompts/platform-guides.md)
-
----
-
-## 📁 项目结构
-
-```
-yopu-guitar-tab/
-│
-├── prompts/
-│   ├── system-prompt.md        # ⭐ 核心文件：AI System Prompt（所有平台通用）
-│   └── platform-guides.md      # 各平台详细安装使用说明（含 API 代码示例）
-│
-├── references/
-│   └── syntax.md               # 有谱么完整标记语法速查表
-│
-├── examples/
-│   ├── rhythm-basic.md         # 节奏型转换示例（5种常见节奏型）
-│   ├── tab-simple.md           # 简单 Tab 示例（单弦旋律、滑音、制音）
-│   └── tab-full.md             # 完整弹唱谱示例（含 @ 和弦、% 时值、分段解读）
-│
-├── README.md                   # 本文件
-└── LICENSE                     # MIT License
+```bash
+curl -fsSL https://raw.githubusercontent.com/touero/yopu-guitar-tab/main/install.sh | bash
 ```
 
-### 核心文件说明
+或克隆仓库后运行：
 
-| 文件 | 用途 | 使用者 |
-|------|------|--------|
-| `prompts/system-prompt.md` | AI 转换指令，粘贴为 System Prompt | 所有用户 |
-| `prompts/platform-guides.md` | 各平台配置方法 + API 代码 | 新用户 / 开发者 |
-| `references/syntax.md` | 有谱么语法完整参考 | 想深入了解语法的用户 |
-| `examples/` | 典型转换输入输出案例 | 验证效果 / 参考格式 |
+```bash
+git clone https://github.com/touero/yopu-guitar-tab.git
+cd yopu-guitar-tab
+./install.sh
+```
+
+### Web AI 平台
+
+打开 [SKILL.md](SKILL.md) → 全选复制 → 粘贴到各平台的 Instructions 中。
+
+各平台入口：
+
+| 平台 | 操作 | 步骤 |
+|------|------|------|
+| **ChatGPT** | [创建 GPT](https://chat.openai.com) | Configure → Instructions → 粘贴 SKILL.md 全文 |
+| **Claude.ai** | [创建 Project](https://claude.ai) | Project Instructions → 粘贴 SKILL.md 全文 |
+| **Gemini** | [创建 Gem](https://gemini.google.com) | Instructions → 粘贴 SKILL.md 全文 |
+| **Kimi** | [打开对话](https://kimi.moonshot.cn) | 对话开头粘贴 SKILL.md 全文 + 上传图片 |
+| **DeepSeek** | [打开对话](https://chat.deepseek.com) | 对话开头粘贴 SKILL.md 全文 + 上传图片 |
+| **通义千问** | [打开对话](https://tongyi.aliyun.com) | 对话开头粘贴 SKILL.md 全文 + 上传图片 |
+| **豆包** | [打开对话](https://www.doubao.com) | 对话开头粘贴 SKILL.md 全文 + 上传图片 |
+| **元宝** | [打开对话](https://yuanbao.tencent.com) | 对话开头粘贴 SKILL.md 全文 + 上传图片 |
+| **任意平台** | — | 对话开头粘贴 SKILL.md 全文即可使用 |
+
+> 💡 **书签小工具**：运行 `./install.sh` 获取一个书签链接，拖到浏览器书签栏后一键复制 System Prompt。
 
 ---
 
-## 🎯 输出格式预览
+### API 调用（开发者）
 
-**节奏型输出示例：**
+```python
+# OpenAI / Anthropic — 将 SKILL.md 作为 system prompt
+with open("SKILL.md", "r", encoding="utf-8") as f:
+    system_prompt = f.read()
+
+# OpenAI
+client.chat.completions.create(
+    model="gpt-4o",
+    messages=[
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": [{"type": "image_url", "image_url": {"url": f"data:image/png;base64,{image_data}"}}, {"type": "text", "text": "请转换为有谱么格式"}]}
+    ]
+)
+
+# Anthropic
+client.messages.create(
+    model="claude-sonnet-4-5",
+    max_tokens=4096,
+    system=system_prompt,
+    messages=[{"role": "user", "content": [{"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": image_data}}, {"type": "text", "text": "请转换为有谱么格式"}]}]
+)
+```
+
+更多平台 API 示例见 [prompts/platform-guides.md](prompts/platform-guides.md)。
+
+---
+
+## 📖 使用方法
+
+安装后只需两步：
+
+1. **上传** 吉他谱截图/图片到 AI
+2. **发送** 「请转换为有谱么格式」
+
+AI 会输出可直接粘贴进 [yopu.co](https://yopu.co) 编辑器的文本。
+
+### 输出示例
+
+**节奏型：**
 ```
 d (d u) (o u) (d u)
 ```
 
-**六线谱 Tab 输出示例：**
+**六线谱 Tab：**
 ```
 @ C                                    Fsus2
 |-----------3--3--3--xd-xu-xd-xu-1-|-xd-xu-0~1----------|
@@ -107,7 +122,45 @@ d (d u) (o u) (d u)
 % - == == - - - == == == == -         == == - - == ==
 ```
 
-输出可直接复制粘贴进 [yopu.co](https://yopu.co) 编辑器渲染。
+---
+
+## 📁 项目结构
+
+```
+yopu-guitar-tab/
+├── SKILL.md                       # ⭐ 核心文件：AI Skill（所有平台通用）
+├── install.sh                     # 一键安装脚本
+├── prompts/
+│   ├── system-prompt.md           # System Prompt（与 SKILL.md 同内容，纯文本版）
+│   └── platform-guides.md         # 各平台详细配置 + API 代码示例
+├── references/
+│   └── syntax.md                  # 有谱么完整标记语法速查
+├── examples/
+│   ├── rhythm-basic.md            # 节奏型转换示例
+│   ├── tab-simple.md              # 简单 Tab 示例
+│   └── tab-full.md                # 完整弹唱谱示例
+├── README.md
+└── LICENSE
+```
+
+---
+
+## 🔧 已支持的平台
+
+| 类型 | 平台 | 安装方式 |
+|------|------|----------|
+| CLI Agent | Claude Code | `./install.sh` 自动安装 |
+| CLI Agent | Codex CLI (OpenAI) | `./install.sh` 自动安装 |
+| IDE | Cursor | `./install.sh` 自动安装 |
+| IDE | Windsurf | `./install.sh` 自动安装 |
+| IDE | GitHub Copilot | `./install.sh` 自动安装 |
+| IDE | Continue.dev | 手动配置 |
+| CLI Agent | Aider | 手动配置 |
+| Web | ChatGPT | 粘贴 SKILL.md 到 GPT Instructions |
+| Web | Claude.ai | 粘贴 SKILL.md 到 Project Instructions |
+| Web | Gemini | 粘贴 SKILL.md 到 Gem Instructions |
+| Web | Kimi / DeepSeek / 通义千问 / 豆包 | 对话开头粘贴 |
+| API | OpenAI / Anthropic / Google | `system` 字段传入 |
 
 ---
 
@@ -117,23 +170,16 @@ d (d u) (o u) (d u)
 - 复杂多声部指弹谱建议人工核对
 - 暂不支持五线谱转换
 
-如果输出有误，直接告诉 AI 哪里不对，AI 会根据反馈修正。
+如果输出有误，直接告诉 AI 哪里不对即可修正。
 
 ---
 
-## 🤝 参与贡献
+## 🤝 贡献
 
-欢迎提交 Issue 或 PR：
-
-- 🐛 转换错误 → [提交 Bug](https://github.com/touero/yopu-guitar-tab/issues/new)
-- 💡 语法补充 → PR 到 `references/syntax.md`
-- 📖 新增示例 → PR 到 `examples/` 目录
-- 🌐 新平台适配 → PR 到 `prompts/platform-guides.md`
+欢迎提交 Issue 或 PR：转换错误、语法补充、新示例、新平台适配。
 
 ---
 
 ## 📄 License
 
 [MIT](./LICENSE)
-
----

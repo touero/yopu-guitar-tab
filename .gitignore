@@ -18,3 +18,8 @@ build/
 # Packaging output
 *.skill
 *.zip
+
+# Installer-generated files (for user projects, not this repo)
+.cursor/rules/
+.github/copilot-instructions.md
+.windsurfrules

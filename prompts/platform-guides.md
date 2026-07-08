@@ -1,83 +1,170 @@
-# 各平台使用指南
+# 各平台安装指南
 
-本 Prompt 为纯文本，适用于所有支持自定义 System Prompt 的 AI 平台。
+核心文件 `SKILL.md` 为纯文本 System Prompt，适用于所有支持自定义 Instructions 的 AI 平台。
 
 ---
 
-## ChatGPT
+## 🤖 AI Agent（本地 CLI 工具）
 
-### 方法一：创建 GPT（推荐，一次设置永久可用）
+### 一键安装
 
-1. 打开 [chat.openai.com](https://chat.openai.com)
-2. 左侧点击 **Explore GPTs** → **Create**
-3. 切换到 **Configure** 标签页
-4. 在 **Instructions** 框中粘贴 `prompts/system-prompt.md` 的全部内容
-5. 点击 **Save** → **Confirm**
-6. 之后直接打开这个 GPT 上传图片即可
+运行安装脚本，自动检测并为所有已安装的 AI 工具配置好 Skill：
 
-### 方法二：每次对话手动粘贴
+```bash
+curl -fsSL https://raw.githubusercontent.com/touero/yopu-guitar-tab/main/install.sh | bash
+```
 
-在对话开头发送：
+脚本支持的本地工具：
+- **Claude Code** → `~/.claude/skills/yopu-guitar-tab.md`
+- **Codex CLI** → `~/.codex/skills/yopu-guitar-tab.md`
+- **Cursor** → `.cursor/rules/yopu-guitar-tab.md`
+- **Windsurf** → `.windsurfrules`
+- **GitHub Copilot** → `.github/copilot-instructions.md`
+- **Continue.dev** → 提示配置方法
+- **Aider** → 提示配置方法
+
+---
+
+## 🌐 Web AI 对话平台
+
+### 通用方法
+
+1. 打开 [SKILL.md](../SKILL.md)
+2. 全文复制
+3. 粘贴到 AI 平台的 Instructions / System Prompt 中
+
+---
+
+### ChatGPT
+
+**方法一：创建 GPT（推荐）**
+1. [chat.openai.com](https://chat.openai.com) → Explore GPTs → Create
+2. 切换到 **Configure** 标签
+3. **Instructions** → 粘贴 SKILL.md 全文
+4. **Name** → 填「有谱么吉他谱转换」
+5. **Save** → 之后上传图片即可
+
+**方法二：对话开头粘贴**
 ```
 请按以下指令工作：
 
-[粘贴 system-prompt.md 全部内容]
+[粘贴 SKILL.md 全文]
+
+请将这张吉他谱图片转换为有谱么格式。
 ```
-然后上传图片。
 
 ---
 
-## Claude (claude.ai)
+### Claude.ai
 
-### 方法一：安装 `.skill` 文件（推荐）
+**方法一：Project Instructions（推荐）**
+1. [claude.ai](https://claude.ai) → Create Project
+2. **Project Instructions** → 粘贴 SKILL.md 全文
+3. 该 Project 下所有对话自动生效
 
-从 [Releases](../../releases) 下载 `yopu-guitar-tab.skill`，在 **Settings → Skills** 中安装。安装后自动触发，无需手动粘贴。
-
-### 方法二：Project Instructions
-
-1. 创建一个新的 **Project**
-2. 在 **Project Instructions** 中粘贴 `prompts/system-prompt.md` 全部内容
-3. 在该 Project 下的所有对话都会自动应用
-
-### 方法三：每次对话手动粘贴
-
-与 ChatGPT 方法二相同，对话开头粘贴 system prompt 内容。
+**方法二：对话开头粘贴**
+与 ChatGPT 方法二相同。
 
 ---
 
-## Gemini (Google)
+### Gemini
 
-### Gemini Advanced / Gems
-
-1. 打开 [gemini.google.com](https://gemini.google.com)
-2. 点击 **Gems** → **Create a gem**
-3. 在 **Instructions** 中粘贴 `prompts/system-prompt.md` 全部内容
-4. 保存后通过该 Gem 上传图片
-
-### 普通对话
-
-对话开头粘贴 system prompt，然后上传图片。
+**Gemini Gems（推荐）**
+1. [gemini.google.com](https://gemini.google.com) → Gems → Create a gem
+2. **Instructions** → 粘贴 SKILL.md 全文
+3. 保存后通过该 Gem 上传图片
 
 ---
 
-## Kimi (Moonshot)
+### Kimi (Moonshot)
 
-1. 打开 [kimi.moonshot.cn](https://kimi.moonshot.cn)
-2. 对话开头粘贴 system prompt 全部内容
-3. 上传图片并发送
+1. [kimi.moonshot.cn](https://kimi.moonshot.cn)
+2. 对话开头粘贴 SKILL.md 全文
+3. 上传图片发送
 
 ---
 
-## API 调用（开发者）
+### DeepSeek
 
-适用于 OpenAI API、Anthropic API、Google Gemini API 等：
+1. [chat.deepseek.com](https://chat.deepseek.com)
+2. 对话开头粘贴 SKILL.md 全文
+3. 上传图片发送
+
+---
+
+### 通义千问
+
+1. [tongyi.aliyun.com](https://tongyi.aliyun.com)
+2. 对话开头粘贴 SKILL.md 全文
+3. 上传图片发送
+
+---
+
+### 豆包
+
+1. [www.doubao.com](https://www.doubao.com)
+2. 对话开头粘贴 SKILL.md 全文
+3. 上传图片发送
+
+---
+
+### 元宝
+
+1. [yuanbao.tencent.com](https://yuanbao.tencent.com)
+2. 对话开头粘贴 SKILL.md 全文
+3. 上传图片发送
+
+---
+
+## 💻 IDE 集成
+
+### Cursor
+
+运行 `./install.sh` 自动安装，或手动：
+
+```bash
+cp SKILL.md .cursor/rules/yopu-guitar-tab.md
+```
+
+### Windsurf
+
+运行 `./install.sh` 自动安装，或手动：
+
+```bash
+cat SKILL.md >> .windsurfrules
+```
+
+### GitHub Copilot
+
+运行 `./install.sh` 自动安装，或手动：
+
+```bash
+cp SKILL.md .github/copilot-instructions.md
+```
+
+### Continue.dev
+
+在 `~/.continue/config.json` 的 `systemMessage` 字段中添加 SKILL.md 内容。
+
+### Aider
+
+在 `~/.aider.conf.yml` 中添加：
+```yaml
+editor:
+  system-prompt-file: /path/to/SKILL.md
+```
+
+---
+
+## 🔌 API 调用（开发者）
+
+### OpenAI Python SDK
 
 ```python
-# OpenAI Python SDK 示例
 import openai
 import base64
 
-with open("system-prompt.md", "r", encoding="utf-8") as f:
+with open("SKILL.md", "r", encoding="utf-8") as f:
     system_prompt = f.read()
 
 with open("guitar_tab.png", "rb") as f:
@@ -91,12 +178,7 @@ response = client.chat.completions.create(
         {
             "role": "user",
             "content": [
-                {
-                    "type": "image_url",
-                    "image_url": {
-                        "url": f"data:image/png;base64,{image_data}"
-                    }
-                },
+                {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{image_data}"}},
                 {"type": "text", "text": "请将这张吉他谱转换为有谱么格式"}
             ]
         }
@@ -105,12 +187,13 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
+### Anthropic Python SDK
+
 ```python
-# Anthropic Python SDK 示例
 import anthropic
 import base64
 
-with open("system-prompt.md", "r", encoding="utf-8") as f:
+with open("SKILL.md", "r", encoding="utf-8") as f:
     system_prompt = f.read()
 
 with open("guitar_tab.png", "rb") as f:
@@ -118,21 +201,14 @@ with open("guitar_tab.png", "rb") as f:
 
 client = anthropic.Anthropic()
 message = client.messages.create(
-    model="claude-opus-4-5",
+    model="claude-sonnet-4-5",
     max_tokens=4096,
     system=system_prompt,
     messages=[
         {
             "role": "user",
             "content": [
-                {
-                    "type": "image",
-                    "source": {
-                        "type": "base64",
-                        "media_type": "image/png",
-                        "data": image_data
-                    }
-                },
+                {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": image_data}},
                 {"type": "text", "text": "请将这张吉他谱转换为有谱么格式"}
             ]
         }
@@ -141,11 +217,31 @@ message = client.messages.create(
 print(message.content[0].text)
 ```
 
+### Google Gemini API
+
+```python
+import google.generativeai as genai
+
+with open("SKILL.md", "r", encoding="utf-8") as f:
+    system_prompt = f.read()
+
+model = genai.GenerativeModel(
+    model_name="gemini-2.5-flash",
+    system_instruction=system_prompt
+)
+
+import PIL.Image
+image = PIL.Image.open("guitar_tab.png")
+
+response = model.generate_content(["请将这张吉他谱转换为有谱么格式", image])
+print(response.text)
+```
+
 ---
 
-## 使用建议
+## 💡 使用建议
 
-- **图片质量**：尽量上传清晰的高分辨率截图，模糊图片会导致识别偏差
-- **分段上传**：较长的谱子建议按小节分段截图上传，每次 4-8 小节
-- **校对输出**：AI 转换后建议粘贴到有谱么编辑器预览，对比原图检查
-- **反馈修正**：如有错误直接告诉 AI 哪里不对，AI 会根据反馈修正
+- **图片质量**：尽量使用高分辨率截图，模糊图片会导致识别偏差
+- **分段上传**：长谱建议按小节分段截图，每次 4-8 小节
+- **校对输出**：转换后粘贴到 [yopu.co](https://yopu.co) 编辑器中预览
+- **反馈修正**：有错直接告诉 AI 哪里不对，AI 会根据反馈修正
